@@ -1,0 +1,9 @@
+{
+  "company": "Fern (fictional)",
+  "version": "2026-10-14",
+  "currency": "USD",
+  "plans": {
+    "basic": { "monthly_cents": 1200 },
+    "pro": { "monthly_cents": 2900 }
+  }
+}

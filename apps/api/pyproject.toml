@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-support-agent"
+version = "0.1.0"
+description = "Grounded support for the fictional SaaS Fern"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi==0.143.0", "uvicorn==0.54.0", "pydantic-settings==2.15.0",
+  "langchain==1.4.4", "langchain-openai==1.7.0", "openai==3.26.1",
+  "langchain-deepseek>=1,<2",
+  "langgraph==1.2.14", "langgraph-checkpoint-sqlite>=3,<5",
+  "llama-index-core==0.14.25", "llama-index-readers-file==0.7.0",
+  "llama-index-embeddings-huggingface==0.8.0",
+  "llama-index-vector-stores-chroma==0.6.0",
+  "sentence-transformers==6.1.0", "chromadb==1.5.9",
+  "torch==2.14.1+cpu",
+]
+
+[dependency-groups]
+dev = ["pytest==9.1.1", "httpx==0.28.1", "ruff==0.17.0", "mypy==2.4.0", "matplotlib==3.11.2"]
+
+[project.scripts]
+support-ingest = "ai_support_agent.rag.ingest:main"
+support-evaluate = "ai_support_agent.evaluation.runner:main"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/ai_support_agent"]
+check_untyped_defs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["real_rag: uses the cached local embedding model and persistent Chroma"]

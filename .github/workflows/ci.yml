@@ -1,0 +1,49 @@
+name: Credential-free quality gate
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      AI_PROVIDER: mock
+      OPENAI_API_KEY: ""
+      DEEPSEEK_API_KEY: ""
+      NEXT_TELEMETRY_DISABLED: "1"
+      LANGGRAPH_STRICT_MSGPACK: "true"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.0"
+      - name: Locked dependencies
+        run: make install
+      - name: Download free local embeddings and ingest twice
+        run: |
+          uv run --project apps/api support-ingest --download-model
+          uv run --project apps/api support-ingest
+      - name: Static checks, tests, and production build
+        run: make check
+      - name: Offline evaluation and chart
+        run: make evaluate
+      - name: Browser integration with real local API
+        run: |
+          uv run --project apps/api uvicorn ai_support_agent.main:app --host 127.0.0.1 --port 8000 > /tmp/fern-api.log 2>&1 &
+          curl --retry 30 --retry-delay 1 --retry-connrefused --fail -sS http://127.0.0.1:8000/health
+          cd apps/web
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - name: Repository hygiene
+        run: |
+          git diff --check
+          uv run --project apps/api python scripts/check_repository.py
