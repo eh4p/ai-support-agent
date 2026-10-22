@@ -572,23 +572,6 @@ Missing keys intentionally return a clear 503 instead of a stacktrace. No key wa
 or used during this build, so live inference remains **not run**. All required local setup
 is complete before this optional final action.
 
-## Contributing and license
-
-Keep changes within the two-tool, local-only scope and add evidence for changed behavior.
-Do not submit credentials, generated runtime indexes, customer data or invented scores.
-The repository is available under the [MIT license](LICENSE).
-
-No GitHub remote, commit, or push was created by the builder. After owner review, from the root:
-
-```bash
-git add .
-git diff --cached --check
-git commit -m "Build local grounded Fern support agent"
-# Set REPO_URL to the HTTPS URL of a new repository you own before these commands:
-git remote add origin "$REPO_URL"
-git push -u origin main
-```
-
 ## Official references
 
 - [DeepSeek models and pricing](https://api-docs.deepseek.com/quick_start/pricing/)
