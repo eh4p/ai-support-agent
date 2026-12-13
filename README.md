@@ -9,7 +9,7 @@ and a thin FastAPI → Next.js interface. It runs without credentials in an expl
 labeled mock mode; live inference uses recommended DeepSeek or optional OpenAI only after final setup.
 
 [Architecture](#system-architecture) · [Evaluation](#evaluation-methodology-and-measured-results) ·
-[Ubuntu setup](#local-setup-on-ubuntu) · [Validation report](docs/validation.md)
+[Ubuntu setup](#1-install-free-prerequisites) · [Validation report](docs/validation.md)
 
 ![Actual Fern interface in local mock mode, showing suggested questions and a labeled support workspace](artifacts/ui-empty-desktop.png)
 
@@ -434,15 +434,6 @@ The next useful evidence would be a bounded live evaluation with human claim rev
 final key configuration. Inspect observed retrieval misses before changing embeddings or
 adding reranking. Extend test labels when adding docs or richer language inputs. Avoid
 adding infrastructure unless a measured requirement makes it necessary.
-
-## Local setup on Ubuntu
-
-Use Ubuntu 24.04, Python **3.12**, Node **24 LTS**, npm, Git and uv **0.13.0**.
-The lock selects CPU-only PyTorch for Linux x86_64. Other platforms were not validated.
-The machine used for validation already had Python 3.12.3 and Node 24.11.0; bootstrap
-commands below describe a fresh machine and were not used to replace its system packages.
-Open a terminal at this repository's root. No GitHub remote is configured by this build;
-if using a published fork, clone the HTTPS URL shown by its GitHub Code button first.
 
 ### 1. Install free prerequisites
 
